@@ -1,0 +1,91 @@
+=== Probability Normalization Test (1st Order) ===
+<START>    -> sum = 1.000000 [PASS]
+the        -> sum = 1.000000 [PASS]
+cat        -> sum = 1.000000 [PASS]
+sat        -> sum = 1.000000 [PASS]
+on         -> sum = 1.000000 [PASS]
+mat        -> sum = 1.000000 [PASS]
+rug        -> sum = 1.000000 [PASS]
+dog        -> sum = 1.000000 [PASS]
+ran        -> sum = 1.000000 [PASS]
+to         -> sum = 1.000000 [PASS]
+park       -> sum = 1.000000 [PASS]
+Overall: ALL PASSED
+
+=== Conditional Probability Tables & Greedy Predictions ===
+P(next | 'the') = { cat: 0.2500, mat: 0.1667, rug: 0.1667, dog: 0.2500, park: 0.1667 }  | argmax = 'cat'
+P(next | 'cat') = { sat: 0.6667, ran: 0.3333 }  | argmax = 'sat'
+P(next | 'dog') = { sat: 0.6667, ran: 0.3333 }  | argmax = 'sat'
+P(next | 'sat') = { on: 1.0000 }  | argmax = 'on'
+P(next | 'ran') = { to: 1.0000 }  | argmax = 'to'
+
+=== 20 Sampled Sentences (Part IX) ===
+ 1. <START> the cat sat on the dog ran to the cat sat on the cat sat on the dog ran to
+ 2. <START> the dog sat on the mat <END>
+ 3. <START> the park <END>
+ 4. <START> the dog sat on the rug <END>
+ 5. <START> the park <END>
+ 6. <START> the cat sat on the cat sat on the mat <END>
+ 7. <START> the mat <END>
+ 8. <START> the dog sat on the mat <END>
+ 9. <START> the rug <END>
+10. <START> the dog sat on the mat <END>
+11. <START> the park <END>
+12. <START> the mat <END>
+13. <START> the mat <END>
+14. <START> the mat <END>
+15. <START> the mat <END>
+16. <START> the rug <END>
+17. <START> the cat sat on the cat sat on the park <END>
+18. <START> the dog ran to the dog sat on the park <END>
+19. <START> the rug <END>
+20. <START> the park <END>
+
+=== Mode A: Greedy Generation (5 Sentences) ===
+1. <START> the cat sat on the cat sat on the cat sat on the cat sat on the cat sat on
+2. <START> the cat sat on the cat sat on the cat sat on the cat sat on the cat sat on
+3. <START> the cat sat on the cat sat on the cat sat on the cat sat on the cat sat on
+4. <START> the cat sat on the cat sat on the cat sat on the cat sat on the cat sat on
+5. <START> the cat sat on the cat sat on the cat sat on the cat sat on the cat sat on
+
+=== Mode B: Sampling Generation (5 Sentences) ===
+1. <START> the dog sat on the dog sat on the cat ran to the mat <END>
+2. <START> the park <END>
+3. <START> the cat ran to the rug <END>
+4. <START> the park <END>
+5. <START> the rug <END>
+
+=== Probability Normalization Test (2nd Order) ===
+('<START>', '<START>')   -> sum = 1.000000 [PASS]
+('<START>', 'the')       -> sum = 1.000000 [PASS]
+('the', 'cat')           -> sum = 1.000000 [PASS]
+('cat', 'sat')           -> sum = 1.000000 [PASS]
+('sat', 'on')            -> sum = 1.000000 [PASS]
+('on', 'the')            -> sum = 1.000000 [PASS]
+('the', 'mat')           -> sum = 1.000000 [PASS]
+('the', 'rug')           -> sum = 1.000000 [PASS]
+('the', 'dog')           -> sum = 1.000000 [PASS]
+('dog', 'sat')           -> sum = 1.000000 [PASS]
+('dog', 'ran')           -> sum = 1.000000 [PASS]
+('ran', 'to')            -> sum = 1.000000 [PASS]
+('to', 'the')            -> sum = 1.000000 [PASS]
+('the', 'park')          -> sum = 1.000000 [PASS]
+('cat', 'ran')           -> sum = 1.000000 [PASS]
+Overall: ALL PASSED
+
+=== Sampled Sentences (2nd Order) ===
+ 1. <START> the cat sat on the rug <END>
+ 2. <START> the cat sat on the mat <END>
+ 3. <START> the dog sat on the mat <END>
+ 4. <START> the cat sat on the mat <END>
+ 5. <START> the dog ran to the park <END>
+ 6. <START> the dog sat on the rug <END>
+ 7. <START> the cat sat on the mat <END>
+ 8. <START> the cat sat on the rug <END>
+ 9. <START> the dog sat on the rug <END>
+10. <START> the dog ran to the park <END>
+
+=== Model Comparison (Part XIII) ===
+Vocabulary size (excl. <END>): 11
+1st-Order | Distinct non-zero params: 17 | Unseen contexts: 0/11 | Unique sentences (of 50): 21
+2nd-Order | Distinct non-zero params: 19 | Unseen contexts: 106/121 | Unique sentences (of 50): 6
